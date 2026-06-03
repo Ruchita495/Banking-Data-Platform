@@ -1,0 +1,16 @@
+branch_code,branch_name,city,province,region,manager_name,open_date,source_system
+BR0001,Edmonton West Branch,Red Deer,AB,WEST,James Brown,2007-02-04,BRANCH_MGMT
+BR0002,Vancouver West Branch,Burnaby,BC,WEST,Fatima Brown,2007-01-11,BRANCH_MGMT
+BR0003,Toronto West Branch,Windsor,ON,EAST,Lucas Jackson,2017-05-07,BRANCH_MGMT
+BR0004,Victoria West Branch,Vancouver,BC,WEST,Noah Martinez,2009-09-22,BRANCH_MGMT
+BR0005,Halifax West Branch,Halifax,NS,EAST,Logan Patel,2000-11-05,BRANCH_MGMT
+BR0006,St. John's East Branch,St. John's,NL,EAST,Mason Jackson,2018-09-08,BRANCH_MGMT
+BR0007,St. John's Main Branch,St. John's,NL,EAST,Fatima Thomas,2005-07-31,BRANCH_MGMT
+BR0008,Red Deer East Branch,Edmonton,AB,WEST,Noah Smith,2008-08-08,BRANCH_MGMT
+BR0009,St. John's Downtown Branch,St. John's,NL,EAST,Priya Taylor,2021-04-09,BRANCH_MGMT
+BR0010,Brandon North Branch,Brandon,MB,WEST,Mia Harris,2015-05-28,BRANCH_MGMT
+BR0011,Burnaby West Branch,Burnaby,BC,WEST,Lucas Brown,2021-04-06,BRANCH_MGMT
+BR0012,Halifax Downtown Branch,Halifax,NS,EAST,Diego Brown,2004-09-26,BRANCH_MGMT
+BR0013,Hamilton North Branch,Ottawa,ON,EAST,Olivia Singh,2015-12-13,BRANCH_MGMT
+BR0014,Mississauga East Branch,Hamilton,ON,EAST,Chen Patel,2013-04-27,BRANCH_MGMT
+BR0015,Toronto Main Branch,Toronto,ON,EAST,Sofia Smith,2009-05-07,BRANCH_MGMT

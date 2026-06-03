@@ -1,0 +1,228 @@
+/* ============================================================
+   Banking Dashboard - Styles
+   ============================================================ */
+
+:host {
+  display: block;
+  background: #f5f7fb;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.dash-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.refresh {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.refresh:hover { background: #2563eb; }
+
+.error {
+  background: #fee2e2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+/* ===== KPI CARDS ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-left: 4px solid #3b82f6;
+  transition: transform 0.15s ease;
+}
+
+.kpi-card:hover { transform: translateY(-2px); }
+
+.kpi-card.warn { border-left-color: #f59e0b; }
+.kpi-card.good { border-left-color: #10b981; }
+
+.kpi-label {
+  font-size: 13px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ===== PANELS ===== */
+.panel {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+/* ===== TABLES ===== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  text-align: left;
+  background: #f9fafb;
+  padding: 12px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.data-table tbody tr:hover { background: #f9fafb; }
+
+.suspicious-row { background: #fffbeb; }
+.amount-flag { color: #dc2626; font-weight: 600; }
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.segment-retail   { background: #dbeafe; color: #1e40af; }
+.segment-premium  { background: #fef3c7; color: #92400e; }
+.segment-business { background: #d1fae5; color: #065f46; }
+.segment-private  { background: #f3e8ff; color: #6b21a8; }
+
+.severity-error   { background: #fee2e2; color: #991b1b; }
+.severity-warning { background: #fef3c7; color: #92400e; }
+.severity-info    { background: #dbeafe; color: #1e40af; }
+
+.status-pass { background: #d1fae5; color: #065f46; }
+.status-fail { background: #fee2e2; color: #991b1b; }
+.status-warn { background: #fef3c7; color: #92400e; }
+
+/* ===== BARS ===== */
+.bar-track {
+  background: #e5e7eb;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.bar-track.small { height: 8px; }
+
+.bar-fill {
+  background: linear-gradient(90deg, #3b82f6, #1e40af);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* ===== CHANNEL GRID ===== */
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.channel-card {
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.channel-name {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.channel-count {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.channel-amount {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+
+.dash-footer {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 12px;
+  padding: 24px 0;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 32px;
+}

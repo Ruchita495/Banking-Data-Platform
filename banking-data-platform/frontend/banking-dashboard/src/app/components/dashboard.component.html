@@ -1,0 +1,163 @@
+<div class="dashboard">
+  <header class="dash-header">
+    <div>
+      <h1>{{ 'app.title' | t }}</h1>
+      <p class="subtitle">{{ 'app.subtitle' | t }}</p>
+    </div>
+    <div class="header-actions">
+      <app-language-selector></app-language-selector>
+      <button class="refresh" (click)="loadAll()">{{ 'app.refresh' | t }}</button>
+    </div>
+  </header>
+
+  <div *ngIf="error" class="error">{{ 'error.prefix' | t }}: {{ error }}</div>
+
+  <!-- =================== KPI CARDS =================== -->
+  <section class="kpi-grid" *ngIf="kpis">
+    <div class="kpi-card">
+      <div class="kpi-label">{{ 'kpi.active_customers' | t }}</div>
+      <div class="kpi-value">{{ formatNumber(kpis.active_customers) }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">{{ 'kpi.active_accounts' | t }}</div>
+      <div class="kpi-value">{{ formatNumber(kpis.active_accounts) }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">{{ 'kpi.total_transactions' | t }}</div>
+      <div class="kpi-value">{{ formatNumber(kpis.total_transactions) }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">{{ 'kpi.lifetime_volume' | t }}</div>
+      <div class="kpi-value">{{ formatCurrency(kpis.total_volume_cad) }}</div>
+    </div>
+    <div class="kpi-card warn">
+      <div class="kpi-label">{{ 'kpi.suspicious' | t }}</div>
+      <div class="kpi-value">{{ formatNumber(kpis.suspicious_count) }}</div>
+    </div>
+    <div class="kpi-card good">
+      <div class="kpi-label">{{ 'kpi.data_quality' | t }}</div>
+      <div class="kpi-value">{{ kpis.avg_data_quality }}%</div>
+    </div>
+  </section>
+
+  <!-- =================== SEGMENT PERFORMANCE =================== -->
+  <section class="panel">
+    <h2>{{ 'segment.title' | t }}</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'segment.col.name' | t }}</th>
+          <th>{{ 'segment.col.customers' | t }}</th>
+          <th>{{ 'segment.col.txns' | t }}</th>
+          <th>{{ 'segment.col.volume' | t }}</th>
+          <th>{{ 'segment.col.avg' | t }}</th>
+          <th>{{ 'segment.col.share' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of segments">
+          <td>
+            <span class="badge segment-{{ s.customer_segment.toLowerCase() }}">
+              {{ ('segment.' + s.customer_segment) | t }}
+            </span>
+          </td>
+          <td>{{ formatNumber(s.customer_count) }}</td>
+          <td>{{ formatNumber(s.transaction_count) }}</td>
+          <td>{{ formatCurrency(s.total_volume) }}</td>
+          <td>{{ formatCurrency(s.avg_transaction) }}</td>
+          <td>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width]="barWidth(s.total_volume, maxOf(segments, 'total_volume'))"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- =================== CHANNEL MIX =================== -->
+  <section class="panel">
+    <h2>{{ 'channel.title' | t }}</h2>
+    <div class="channel-grid">
+      <div class="channel-card" *ngFor="let c of channels">
+        <div class="channel-name">{{ ('channel.' + c.channel) | t }}</div>
+        <div class="channel-count">{{ formatNumber(c.count) }} {{ 'channel.txns' | t }}</div>
+        <div class="channel-amount">{{ formatCurrency(c.total_amount) }}</div>
+        <div class="bar-track small">
+          <div class="bar-fill"
+               [style.width]="barWidth(c.count, maxOf(channels, 'count'))"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SUSPICIOUS TRANSACTIONS =================== -->
+  <section class="panel">
+    <h2>{{ 'aml.title' | t }}</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'aml.col.date' | t }}</th>
+          <th>{{ 'aml.col.customer' | t }}</th>
+          <th>{{ 'aml.col.segment' | t }}</th>
+          <th>{{ 'aml.col.amount' | t }}</th>
+          <th>{{ 'aml.col.channel' | t }}</th>
+          <th>{{ 'aml.col.merchant' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of suspicious" class="suspicious-row">
+          <td>{{ t.transaction_date }}</td>
+          <td>{{ t.customer_name }}</td>
+          <td>
+            <span class="badge segment-{{ t.customer_segment?.toLowerCase() }}">
+              {{ t.customer_segment ? (('segment.' + t.customer_segment) | t) : '' }}
+            </span>
+          </td>
+          <td class="amount-flag">{{ formatCurrency(t.amount) }}</td>
+          <td>{{ ('channel.' + t.channel) | t }}</td>
+          <td>{{ t.merchant_name }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- =================== DATA QUALITY =================== -->
+  <section class="panel">
+    <h2>{{ 'dq.title' | t }}</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>{{ 'dq.col.rule' | t }}</th>
+          <th>{{ 'dq.col.table' | t }}</th>
+          <th>{{ 'dq.col.severity' | t }}</th>
+          <th>{{ 'dq.col.checked' | t }}</th>
+          <th>{{ 'dq.col.passed' | t }}</th>
+          <th>{{ 'dq.col.failed' | t }}</th>
+          <th>{{ 'dq.col.pass_rate' | t }}</th>
+          <th>{{ 'dq.col.status' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of dqResults">
+          <td>{{ r.rule_name }}</td>
+          <td>{{ r.table_name }}</td>
+          <td>
+            <span class="badge severity-{{ r.severity.toLowerCase() }}">{{ r.severity }}</span>
+          </td>
+          <td>{{ formatNumber(r.records_checked) }}</td>
+          <td>{{ formatNumber(r.records_passed) }}</td>
+          <td>{{ formatNumber(r.records_failed) }}</td>
+          <td>{{ r.pass_rate }}%</td>
+          <td>
+            <span class="badge status-{{ r.status.toLowerCase() }}">{{ r.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="dash-footer">
+    {{ 'footer.text' | t }}
+  </footer>
+</div>
